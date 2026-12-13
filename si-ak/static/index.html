@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SI-AK | Sistem Informasi Absensi Karyawan</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>SI-AK</h1>
+          <p>Sistem Informasi Absensi Karyawan</p>
+        </div>
+      </div>
+
+      <div class="login-body">
+        <h2>Masuk ke Akun Anda</h2>
+        <p class="subtitle">Kelola dan pantau kehadiran kerja secara digital &amp; terstruktur.</p>
+
+        <div id="login-error" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="login-form" class="form-stack">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Masukkan username" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-input-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+              <button type="button" id="toggle-password" class="btn-icon-inline" aria-label="Tampilkan password">Lihat</button>
+            </div>
+          </div>
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block">Masuk ke Sistem</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-title">Akun Demo Pengujian</div>
+          <div class="demo-actions">
+            <button type="button" class="btn-demo" data-user="admin" data-pass="admin123">
+              <strong>Admin IT</strong>
+              <span>admin / admin123</span>
+            </button>
+            <button type="button" class="btn-demo" data-user="karyawan" data-pass="karyawan123">
+              <strong>Karyawan</strong>
+              <span>karyawan / karyawan123</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-footer">
+        <span>Departemen Information Technology (IT)</span>
+        <span>Zona Waktu: Asia/Jakarta (WIB)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-badge small">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="m9 16 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">SI-AK</div>
+            <div class="brand-sub">Dept. IT Portal</div>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close" class="btn-icon-only mobile-only" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div id="user-avatar" class="user-avatar">A</div>
+          <div class="user-mini-info">
+            <div id="sidebar-user-name" class="user-mini-name">-</div>
+            <div id="sidebar-user-role" class="user-mini-role">-</div>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-outline-light btn-block">Keluar</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle" class="btn-icon-only mobile-only" aria-label="Buka menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan sistem informasi absensi</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock-pill" title="Waktu Server Asia/Jakarta (WIB)">
+            <span class="clock-dot"></span>
+            <span id="live-clock">--:--:-- WIB</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" id="modal-close" class="btn-icon-only" aria-label="Tutup modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
